@@ -24,6 +24,7 @@ It uses a local Nord theme, vim-airline, Telescope, and Neo-tree with automatic 
 - hidden files enabled in file search
 - Nerd Font based terminal setup for proper symbols
 - simple Lua config layout
+- Claude Code integration in a native Neovim terminal
 
 ## Layout
 
@@ -48,6 +49,7 @@ nvim/
         │   ├── lazy.lua
         │   └── options.lua
         └── plugins
+            ├── claudecode.lua
             ├── colorschemes.lua
             ├── telescope.lua
             └── ui.lua
@@ -205,3 +207,34 @@ After adding the plugin file, run:
     cd ~/git/dotfiles
     stow -R nvim
     nvim --headless "+Lazy! sync" +qa
+
+## Claude Code
+
+The [claudecode.nvim](https://github.com/coder/claudecode.nvim) plugin connects
+the Claude Code CLI to Neovim using its IDE protocol. It uses Neovim's
+built-in terminal on the right, without requiring another terminal emulator or
+an additional terminal plugin.
+
+Install the [Claude Code CLI](https://code.claude.com/docs/en/setup) separately
+and make sure `claude --version` works from your shell. Sign in using Claude
+Code if required. The integration uses your existing CLI configuration and
+account; no API key is stored in this repository.
+
+After updating and re-stowing this configuration if necessary, start Neovim
+and run `:Lazy restore` to use the committed plugin versions.
+
+| Shortcut | Action |
+| --- | --- |
+| `Space a c` | Toggle Claude |
+| `Space a f` | Focus Claude |
+| `Space a r` | Resume a previous session |
+| `Space a m` | Select a model |
+| `Space a b` | Add the current file to Claude |
+| `Space a s` (visual mode) | Send the selected code to Claude |
+| `Space a s` (Neo-tree) | Add the selected file to Claude |
+| `Space a a` | Accept the proposed diff |
+| `Space a d` | Reject the proposed diff |
+
+Run Neovim from the project directory, open Claude with `:ClaudeCode` and use
+`:ClaudeCodeStatus` to check the connection. The integration loads on first
+use; ordinary editing does not require the Claude executable to be installed.
