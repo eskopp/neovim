@@ -1,4 +1,5 @@
 {
+  "claudecode.nvim": { "branch": "main", "commit": "d9ab81b9e21e15f26c6f31bb6b9dae37757a0efe" },
   "diffview.nvim": { "branch": "main", "commit": "4516612fe98ff56ae0415a259ff6361a89419b0a" },
   "gitsigns.nvim": { "branch": "main", "commit": "8d82c240f190fc33723d48c308ccc1ed8baad69d" },
   "lazy.nvim": { "branch": "main", "commit": "85c7ff3711b730b4030d03144f6db6375044ae82" },
