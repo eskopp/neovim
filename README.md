@@ -1,8 +1,8 @@
 # Neovim
 
-A small, keyboard-focused Neovim setup for my dotfiles.
+A small, keyboard-focused Neovim setup, companion to [eskopp/dotfiles](https://github.com/eskopp/dotfiles).
 
-It uses a local Nord theme, vim-airline, Telescope, and Neo-tree with automatic preview on the right.
+It uses the Tokyo Night theme, vim-airline, Telescope, and Neo-tree with automatic preview on the right.
 
 ## Screenshots
 
@@ -16,8 +16,8 @@ It uses a local Nord theme, vim-airline, Telescope, and Neo-tree with automatic 
 
 ## Features
 
-- local **Nord** theme vendored into the repo
-- **vim-airline** with Nord styling and powerline separators
+- **Tokyo Night** (night style) colorscheme
+- **vim-airline** with a vendored Nord status line and powerline separators
 - **Neo-tree** as a file finder on the left
 - automatic **preview pane on the right** while navigating in Neo-tree
 - **Telescope** for file search and live grep
@@ -29,43 +29,21 @@ It uses a local Nord theme, vim-airline, Telescope, and Neo-tree with automatic 
 ## Layout
 
 ```text
-nvim/
-└── nvim
-    ├── autoload
-    │   ├── airline
-    │   │   └── themes
-    │   │       └── nord.vim
-    │   └── lightline
-    │       └── colorscheme
-    │           └── nord.vim
-    ├── colors
-    │   └── nord.vim
-    ├── init.lua
-    ├── lazy-lock.json
-    ├── README.md
-    └── lua
-        ├── config
-        │   ├── keymaps.lua
-        │   ├── lazy.lua
-        │   └── options.lua
-        └── plugins
-            ├── claudecode.lua
-            ├── colorschemes.lua
-            ├── telescope.lua
-            └── ui.lua
+install.sh
+tests/
+nvim/.config/nvim/
+├── autoload/airline/themes/nord.vim
+├── init.lua
+├── lazy-lock.json
+└── lua/
+    ├── config/    keymaps, lazy, options
+    └── plugins/   claudecode, colorschemes, git, telescope, ui
 ```
 
 ## Theme
 
-This setup uses a **local copy** of the Nord Vim theme instead of depending on an external colorscheme plugin at runtime.
-
-Relevant files:
-
-- `nvim/nvim/colors/nord.vim`
-- `nvim/nvim/autoload/airline/themes/nord.vim`
-- `nvim/nvim/autoload/lightline/colorscheme/nord.vim`
-
-The main theme options are set in `init.lua`.
+The colorscheme is `folke/tokyonight.nvim`, set in `init.lua`. The status line
+still uses the Nord airline theme that is vendored in `autoload/`.
 
 ## Plugins
 
@@ -82,6 +60,7 @@ The setup is intentionally small.
 
 ### UI
 
+- `folke/tokyonight.nvim`
 - `vim-airline/vim-airline`
 - `vim-airline/vim-airline-themes`
 - `nvim-neo-tree/neo-tree.nvim`
@@ -139,17 +118,8 @@ That means:
 
 ## Requirements
 
-This setup is meant for Arch Linux and is installed through the repo's `install.sh`.
-
-Important packages for the Neovim setup include:
-
-- `neovim`
-- `ripgrep`
-- `git`
-- `curl`
-- `stow`
-- `foot`
-- `ttf-firacode-nerd`
+Arch Linux with these packages: `neovim`, `git`, `curl`, `stow`, `ripgrep` and
+`ttf-firacode-nerd` (the status line symbols need a Nerd Font).
 
 ## Installation
 
@@ -157,20 +127,11 @@ From the repository root:
 
 ```bash
 bash install.sh
+nvim --headless "+Lazy! restore" +qa
 ```
 
-## Restow only Neovim
-
-```bash
-stow --no-folding --restow --dir ~/git/dotfiles --target "$HOME/.config" nvim
-```
-
-## Notes
-
-- The statusline symbols need a Nerd Font.
-- The current terminal setup uses **FiraCode Nerd Font Mono** in Foot.
-- Telescope search relies on `ripgrep`.
-- Plugins are managed through `lazy.nvim`.
+`install.sh` links `~/.config/nvim` to this repository. It does not install
+packages. An existing config is moved to a unique folder in `~/.dotfiles-backup/`.
 
 ## Git Integration
 
@@ -200,14 +161,6 @@ This setup includes Git support directly inside Neovim.
 
     <leader>gg    open Neogit
 
-### Install
-
-After adding the plugin file, run:
-
-    cd ~/git/dotfiles
-    stow -R nvim
-    nvim --headless "+Lazy! sync" +qa
-
 ## Claude Code
 
 The [claudecode.nvim](https://github.com/coder/claudecode.nvim) plugin connects
@@ -220,7 +173,7 @@ and make sure `claude --version` works from your shell. Sign in using Claude
 Code if required. The integration uses your existing CLI configuration and
 account; no API key is stored in this repository.
 
-After updating and re-stowing this configuration if necessary, start Neovim
+After updating this configuration, start Neovim
 and run `:Lazy restore` to use the committed plugin versions.
 
 | Shortcut | Action |

@@ -1,19 +1,31 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+CONFIG_DIR="${HOME}/.config"
+TARGET="${CONFIG_DIR}/nvim"
 
-if ! command -v stow &>/dev/null; then
-  echo "Error: GNU Stow is not installed." >&2
-  echo "  Fedora/RHEL: sudo dnf install stow" >&2
-  echo "  Ubuntu/Debian: sudo apt install stow" >&2
-  echo "  macOS: brew install stow" >&2
+die() {
+  echo "Error: $*" >&2
   exit 1
+}
+
+command -v stow >/dev/null 2>&1 || die "GNU Stow is not installed: sudo pacman -S stow"
+[[ ! -L "${CONFIG_DIR}" ]] || die "Refusing to work through a symlinked folder: ${CONFIG_DIR}"
+
+if [[ -L "${TARGET}" && "$(readlink -f "${TARGET}")" == "${REPO_DIR}/nvim/.config/nvim" ]]; then
+  # GNU Stow does not recognize absolute symlinks as its own.
+  if [[ "$(readlink "${TARGET}")" == /* ]]; then
+    rm -- "${TARGET}"
+  fi
+elif [[ -e "${TARGET}" || -L "${TARGET}" ]]; then
+  mkdir -p "${HOME}/.dotfiles-backup"
+  backup="$(mktemp -d "${HOME}/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)-XXXXXX")"
+  mv -- "${TARGET}" "${backup}/nvim"
+  echo "Backed up ${TARGET} to ${backup}/nvim"
 fi
 
-mkdir -p "$HOME/.config"
+mkdir -p "${CONFIG_DIR}"
+stow --dir "${REPO_DIR}" --target "${HOME}" nvim
 
-cd "$REPO_DIR"
-stow --target="$HOME" nvim
-
-echo "Done: ~/.config/nvim -> $REPO_DIR/nvim/.config/nvim"
+echo "Done: ${TARGET} -> ${REPO_DIR}/nvim/.config/nvim"
